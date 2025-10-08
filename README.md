@@ -46,6 +46,18 @@ This will:
 - Run linting checks
 - Create a `.tar.gz` package ready for upload to Cognigy.AI
 
+### 6. Configure Automated Deployments (Optional)
+
+To enable automated deployments to Cognigy when you create releases:
+
+**See `docs/GITHUB_ACTIONS_SETUP.md` for detailed instructions.**
+
+Quick steps:
+1. Copy `.github/cognigy-deployments.yml.example` to `.github/cognigy-deployments.yml`
+2. Add GitHub Secrets for your Cognigy API credentials
+3. Update `.github/workflows/release.yml` with your secrets
+4. Commit and push
+
 ## What's Included
 
 ✅ **GitHub Actions Workflows**
@@ -105,5 +117,6 @@ See `docs/HANDOVER.md` for the complete git flow workflow. Quick summary:
 ## Learn More
 
 - [Cognigy Extension Documentation](https://docs.cognigy.com/)
-- See `docs/example/` for more node examples
-- Review `docs/HANDOVER.md` for git workflow details
+- `docs/GITHUB_ACTIONS_SETUP.md` - Complete guide for automated deployments
+- `docs/HANDOVER.md` - Git workflow guide for working with this template
+- `docs/example/` - More node examples and patterns
