@@ -69,9 +69,11 @@ Quick steps:
 - Pre-configured `tsconfig.json` for Cognigy extensions
 - Linting with `tslint.json`
 
-✅ **Git Flow Documentation**
-- See `docs/HANDOVER.md` for complete git flow workflow
-- Example extension code in `docs/example/`
+✅ **Documentation**
+- `docs/GIT_WORKFLOW.md` - Git flow and branching strategy
+- `docs/DEVELOPMENT_GUIDE.md` - How to create nodes and extensions
+- `docs/GITHUB_ACTIONS_SETUP.md` - CI/CD and deployment setup
+- `docs/example/` - Working code examples
 
 ✅ **Starter Code**
 - Example node in `src/nodes/exampleNode.ts`
@@ -79,32 +81,37 @@ Quick steps:
 
 ## Development Workflow
 
-See `docs/HANDOVER.md` for the complete git flow workflow. Quick summary:
+See `docs/GIT_WORKFLOW.md` for the complete workflow. Quick summary:
 
 1. Create feature branch from `develop`
-2. Make your changes
-3. Build and test locally
+2. Make your changes (edit nodes, update module.ts)
+3. Test locally with `npm run build`
 4. Commit your code changes
 5. Bump version with `npm version patch` (or minor/major)
 6. Push and create PR to `develop`
 7. Merge to `develop` (triggers automated build)
-8. When ready for release, merge `develop` to `main` (creates GitHub release)
+8. When ready for release, merge `develop` to `main` (creates GitHub release and deploys)
 
 ## Project Structure
 
 ```
 .
-├── .github/workflows/     # GitHub Actions CI/CD
-├── docs/                  # Documentation
-│   ├── HANDOVER.md       # Git flow guide
-│   └── example/          # Example extension code
+├── .github/
+│   ├── workflows/                    # GitHub Actions CI/CD
+│   └── cognigy-deployments.yml       # Deployment configuration
+├── docs/
+│   ├── GIT_WORKFLOW.md              # Git flow guide
+│   ├── DEVELOPMENT_GUIDE.md         # Extension development guide
+│   ├── GITHUB_ACTIONS_SETUP.md      # CI/CD setup instructions
+│   ├── CLAUDE_CONTEXT.md            # Context for Claude Code AI
+│   └── example/                     # Working code examples
 ├── src/
-│   ├── nodes/            # Your extension nodes
-│   └── module.ts         # Extension entry point
-├── package.json          # Update this with your details
-├── tsconfig.json         # TypeScript configuration
-├── tslint.json           # Linting rules
-└── icon.png              # Add your extension icon here
+│   ├── nodes/                       # Your extension nodes
+│   └── module.ts                    # Extension entry point
+├── package.json                     # Update with your details
+├── tsconfig.json                    # TypeScript configuration
+├── tslint.json                      # Linting rules
+└── icon.png                         # Extension icon (64x64)
 ```
 
 ## Available Scripts
@@ -114,9 +121,10 @@ See `docs/HANDOVER.md` for the complete git flow workflow. Quick summary:
 - `npm run zip` - Create tarball package
 - `npm run build` - Run all of the above
 
-## Learn More
+## Documentation
 
-- [Cognigy Extension Documentation](https://docs.cognigy.com/)
-- `docs/GITHUB_ACTIONS_SETUP.md` - Complete guide for automated deployments
-- `docs/HANDOVER.md` - Git workflow guide for working with this template
-- `docs/example/` - More node examples and patterns
+- **[Cognigy Extension Documentation](https://docs.cognigy.com/)** - Official Cognigy docs
+- **`docs/GIT_WORKFLOW.md`** - Git flow, branching strategy, and PR process
+- **`docs/DEVELOPMENT_GUIDE.md`** - How to create nodes, use field types, and structure extensions
+- **`docs/GITHUB_ACTIONS_SETUP.md`** - CI/CD setup and automated Cognigy deployments
+- **`docs/example/`** - Working code examples and patterns
